@@ -566,15 +566,6 @@ button { font: inherit; color: inherit; }
 .reel-tile { aspect-ratio: 1; overflow: hidden; border-radius: 5px; background: var(--bg-2); cursor: pointer; }
 .reel-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease), filter .4s; }
 .reel-tile:hover img { transform: scale(1.06); filter: brightness(1.05); }
-.reel-tile.deco {
-  display: grid;
-  place-items: center;
-  cursor: default;
-  background: linear-gradient(135deg, var(--gold-soft), #ead2a6);
-  color: var(--gold);
-  font: italic 600 clamp(1.3rem, 5vw, 2rem)/1 var(--serif);
-}
-
 /* ---------- 4. Surprise (dark section) ---------- */
 .section.dark { background: radial-gradient(900px 520px at 50% 0%, #2c4476, var(--navy-deep)); color: #f3ede2; }
 .section.dark .section-head h2 { color: #fff; }
@@ -646,12 +637,14 @@ button { font: inherit; color: inherit; }
 .wishes .btn { margin-top: 1.6rem; opacity: 0; transform: translateY(10px); transition: opacity .6s .15s, transform .6s .15s var(--ease); }
 .wishes.show .wishes-intro, .wishes.show .btn { opacity: 1; transform: none; }
 .wish-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem .8rem;
   margin-top: 2.6rem;
 }
-@media (min-width: 760px) { .wish-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6rem 1.2rem; } }
+.wish-grid > .wish-card { flex: 0 0 calc((100% - 1.6rem) / 3); max-width: 160px; }
+@media (min-width: 760px) { .wish-grid { gap: 1.6rem 1.2rem; } .wish-grid > .wish-card { flex-basis: 150px; } }
 .wish-card {
   appearance: none;
   border: 0;
@@ -794,7 +787,8 @@ button { font: inherit; color: inherit; }
 @media (min-width: 860px) {
   .closing-inner { grid-template-columns: 1.2fr .8fr; text-align: left; justify-items: start; gap: 4rem; }
 }
-.closing h2 { font: 400 clamp(3.4rem, 12vw, 6rem)/1.05 var(--script); letter-spacing: 0; color: var(--navy); }
+.closing h2 { font: 400 clamp(3.2rem, 11vw, 5.2rem)/1.08 var(--script); letter-spacing: 0; color: var(--navy); }
+.closing-words { min-width: 0; }
 .closing h2 em { font-style: normal; color: var(--gold); }
 .cl-word {
   display: inline-block;
@@ -804,22 +798,6 @@ button { font: inherit; color: inherit; }
   transition-delay: calc(var(--w, 0) * 160ms);
 }
 .closing.go .cl-word { opacity: 1; transform: none; }
-.cl-i { position: relative; display: inline-block; }
-.cl-dot {
-  position: absolute;
-  left: 62%;
-  top: .26em;
-  width: .15em;
-  height: .15em;
-  margin-left: -.075em;
-  border-radius: 50%;
-  background: var(--gold);
-  transform: scale(0);
-  transition: transform .5s var(--spring) .9s;
-}
-.closing.go .cl-dot { transform: scale(1); }
-.cl-dot.pulse { animation: dotpulse .55s ease-in-out 1 forwards; }
-@keyframes dotpulse { 50% { transform: scale(1.9); box-shadow: 0 0 0 .2em rgba(196, 134, 42, .25); } 100% { transform: scale(1); } }
 .closing p { max-width: 34ch; margin: 1.3rem 0 0; color: var(--muted); font-size: 1.12rem; }
 .closing .sign { font: italic 400 clamp(1.4rem, 4vw, 1.75rem)/1.3 var(--serif); color: var(--gold); margin-top: 1.8rem; }
 @media (max-width: 859px) { .closing p { margin-left: auto; margin-right: auto; } }

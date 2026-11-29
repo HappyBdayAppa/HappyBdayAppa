@@ -107,6 +107,7 @@
   // Opening + "50" mosaic
   // =========================================================
   $("hero-date").textContent = S.date || "";
+  $("hero-date").hidden = !has(S.date);
   $("hero-headline").textContent = S.headline || "Happy Birthday,";
   $("hero-name").textContent = S.name || "";
   $("hero-intro").textContent = S.intro || "";
@@ -395,23 +396,20 @@
     var track = $("reel-track"), reelEl = $("reel");
     var list = ids.map(function (id) { return { id: id, caption: "" }; });
     var builtCols = 0;
-    function cols() { return innerWidth >= 1000 ? 6 : innerWidth >= 700 ? 5 : innerWidth >= 480 ? 4 : 3; }
+    function cols() { return innerWidth >= 700 ? 6 : 3; }
     function build() {
       var n = cols();
       if (n === builtCols) return;
       builtCols = n;
       track.replaceChildren();
       track.style.setProperty("--cols", n);
-      // Fill the last row with little decorative tiles (never repeated photos),
-      // so each loop ends on a full row and the seam is invisible
-      var extra = (n - list.length % n) % n;
-      var decos = [];
-      for (var d = 0; d < extra; d++) decos.push(Math.round((d + 1) * list.length / (extra + 1)));
+      // Each loop must end on a full row so the seam is invisible.
+      // (The photo count is chosen to divide evenly; if it ever doesn't, the last few are left out.)
+      var shown = list.slice(0, list.length - (list.length % n));
       for (var copy = 0; copy < 2; copy++) {
         var block = el("div", "reel-block");
         if (copy) block.setAttribute("aria-hidden", "true");
-        list.forEach(function (it, j) {
-          decos.forEach(function (pos, di) { if (pos === j) block.appendChild(el("div", "reel-tile deco", di % 2 ? "\u2665" : "50")); });
+        shown.forEach(function (it, j) {
           var t = el("div", "reel-tile");
           t.appendChild(img(it.id, "tile", "", false));
           if (copy) { t.addEventListener("click", function () { openLB(list, j); }); }
@@ -420,7 +418,7 @@
         });
         track.appendChild(block);
       }
-      var rows = (list.length + extra) / n;
+      var rows = shown.length / n;
       track.style.setProperty("--dur", Math.round(rows * 3.2) + "s");
     }
     build();
@@ -588,23 +586,10 @@
     $("closing-text").textContent = c.text || "";
     $("closing-sign").textContent = c.signOff || "";
     h.setAttribute("aria-label", c.heading || "");
-    var dot = null;
     (c.heading || "").split(" ").forEach(function (w, wi, arr) {
-      var isFifty = /fift/i.test(w);
-      var word = el(isFifty ? "em" : "span", "cl-word");
+      var word = el(/fift/i.test(w) ? "em" : "span", "cl-word", w);
       word.setAttribute("aria-hidden", "true");
       word.style.setProperty("--w", wi);
-      var at = isFifty ? w.toLowerCase().indexOf("i") : -1;
-      if (at >= 0 && !dot) {
-        word.appendChild(document.createTextNode(w.slice(0, at)));
-        var iw = el("span", "cl-i", "\u0131");
-        dot = el("span", "cl-dot");
-        iw.appendChild(dot);
-        word.appendChild(iw);
-        word.appendChild(document.createTextNode(w.slice(at + 1)));
-      } else {
-        word.textContent = w;
-      }
       h.appendChild(word);
       if (wi < arr.length - 1) h.appendChild(document.createTextNode(" "));
     });
@@ -617,24 +602,19 @@
     if (reduceMotion || !("IntersectionObserver" in window)) { sec.classList.add("go", "popped", "pinned-in"); finish(); return; }
     onceVisible(sec, function () {
       sec.classList.add("go");
-      var t = words * 160 + 650;
-      setTimeout(function () { if (dot) dot.classList.add("pulse"); }, t);
-      setTimeout(pop, t + 550);
+      setTimeout(drop, words * 160 + 700);
     }, 0.45);
 
-    function pop() {
+    // The photo is slapped down onto the page, then the thumbtack is driven in
+    function drop() {
       if (pin.hidden) return finish();
-      var pr = pin.getBoundingClientRect();
-      var from = dot ? dot.getBoundingClientRect() : h.getBoundingClientRect();
-      var dx = from.left + from.width / 2 - (pr.left + pr.width / 2);
-      var dy = from.top + from.height / 2 - (pr.top + pr.height / 2);
       sec.classList.add("popped");
       var a = pin.animate([
-        { transform: "translate(" + dx + "px," + dy + "px) scale(.03) rotate(0deg)", opacity: 1 },
-        { transform: "translate(" + dx * 0.3 + "px," + (dy * 0.3 - 50) + "px) scale(.75) rotate(14deg)", offset: 0.5 },
-        { transform: "translate(0,0) scale(1.07) rotate(-7deg)", offset: 0.82 },
-        { transform: "translate(0,0) scale(1) rotate(-3deg)" },
-      ], { duration: 1150, easing: "cubic-bezier(.25,.85,.3,1)" });
+        { transform: "translateY(-60px) scale(1.35) rotate(9deg)", opacity: 0, filter: "drop-shadow(0 40px 30px rgba(0,0,0,.25))" },
+        { transform: "translateY(-30px) scale(1.18) rotate(5deg)", opacity: 1, offset: 0.35 },
+        { transform: "translateY(4px) scale(.97) rotate(-4deg)", offset: 0.78, filter: "drop-shadow(0 4px 6px rgba(0,0,0,.1))" },
+        { transform: "translateY(0) scale(1) rotate(-3deg)", opacity: 1, filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" },
+      ], { duration: 900, easing: "cubic-bezier(.3,.7,.3,1)" });
       a.onfinish = function () {
         sec.classList.add("pinned-in");
         setTimeout(function () { burst(70); finish(); }, 420);

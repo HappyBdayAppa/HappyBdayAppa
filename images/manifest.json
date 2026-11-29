@@ -309,10 +309,20 @@
   "h": 1600,
   "src": "Screenshot_20230724_204804_Facebook.jpg"
  },
+ "family-car": {
+  "w": 1328,
+  "h": 998,
+  "src": "family-car.jpg"
+ },
  "family-church": {
   "w": 1343,
   "h": 1600,
   "src": "family-church.jpg"
+ },
+ "family-hatta": {
+  "w": 1330,
+  "h": 998,
+  "src": "family-hatta.jpg"
  },
  "family-sadhya": {
   "w": 1496,
@@ -328,6 +338,11 @@
   "w": 1600,
   "h": 900,
   "src": "nathan-appa-car.jpg"
+ },
+ "nathan-appa-hatta": {
+  "w": 1330,
+  "h": 998,
+  "src": "nathan-appa-hatta.jpg"
  },
  "old-01": {
   "w": 474,

@@ -8,7 +8,7 @@ window.SITE = {
   pageTitle: "Happy 50th, Appa!",
 
   // ---------- Opening ----------
-  date: "30 November",
+  date: "",
   headline: "Happy 50th Birthday,",
   name: "Appa",
   intro: "Fifty looks good on you.",
@@ -53,7 +53,7 @@ window.SITE = {
       {
         name: "Nathan", tag: "The eldest",
         box: [5, 12, 25, 78], chip: [21, 63],
-        photos: ["dsc00581", "img-20160807-151928", "20190709-183610", "nathan-appa-car", "img20260928015128"],
+        photos: ["dsc00581", "img-20160807-151928", "20190709-183610", "nathan-appa-hatta", "nathan-appa-car", "img20260928015128"],
         video: "media/people/nathan.mp4",
       },
       {
@@ -86,7 +86,8 @@ window.SITE = {
 
   // ---------- 3. All of us (scrolling wall) ----------
   // Every photo on the site EXCEPT the timeline photos above and these other solo shots of Appa.
-  everyoneExclude: ["20220102-102101", "20220102-103350"],
+  // (nathan-appa-hatta is left out so the wall is exactly 54 photos = full rows of 3 on phones and 6 on computers)
+  everyoneExclude: ["20220102-102101", "20220102-103350", "nathan-appa-hatta"],
 
   // ---------- 4. The surprise at the end: wishes ----------
   // Videos play first, then the voice messages. "who" is only a note for you — it isn't shown.
@@ -108,6 +109,7 @@ window.SITE = {
       { type: "voice", src: "media/wishes/v1.m4a", who: "Voice note (2s) — WhatsApp Ptt 12.13.33" },
       { type: "voice", src: "media/wishes/v2.m4a", who: "Voice note (11s) — WhatsApp Audio 12.50.36" },
       { type: "voice", src: "media/wishes/v3.m4a", who: "Voice note (12s) — WhatsApp Audio 21.44.39" },
+      { type: "voice", src: "media/wishes/v4.m4a", who: "Voice note (21s) — WhatsApp Audio 30 Nov 01.14.15" },
     ],
   },
 
