@@ -47,7 +47,6 @@ window.SITE = {
     ],
     from: "Mom",
     message: "A message from Mom goes here. A few lines are plenty.",   // EDIT
-    audio: "",   // e.g. "audio/mom.m4a" — her voice note (not part of the shuffle)
   },
 
   // ---------- 3. Me & Dad (one panel per child) ----------
@@ -57,30 +56,17 @@ window.SITE = {
       name: "Elder son",
       photos: ["dsc00489", "20190709-183610", "img20260928015128"],
       message: "Your message to Dad goes here.",
-      audio: "",
     },
     {
       name: "Younger son",
       photos: ["dsc00581", "img-20160801-220238", "img-20160807-151928", "screenshot-20230724-204804-facebook"],
       message: "Your message to Dad goes here.",
-      audio: "",
     },
     {
       name: "Daughter",
       photos: ["img-20171011-191943", "img-20180131-221552", "20190819-140651", "20200428-193924", "20230708-131743", "20250606-164722"],
       message: "Your message to Dad goes here.",
-      audio: "",
     },
-  ],
-
-  // ---------- 4. Voices from home (the jukebox — plays in random order) ----------
-  // One line per relative. Placeholder chimes for now.
-  voices: [
-    { from: "Sample voice 1", relation: "Uncle · Kochi", audio: "audio/sample-1.wav" },
-    { from: "Sample voice 2", relation: "Aunt", audio: "audio/sample-2.wav" },
-    { from: "Sample voice 3", relation: "Cousin", audio: "audio/sample-3.wav" },
-    { from: "Sample voice 4", relation: "Friend", audio: "audio/sample-4.wav" },
-    { from: "Sample voice 5", relation: "Grandma", audio: "audio/sample-5.wav" },
   ],
 
   // ---------- 5. All of us (family gallery) ----------
@@ -108,11 +94,26 @@ window.SITE = {
     { front: "An inside joke", back: "Something only the family will get." },                    // EDIT
   ],
 
-  // ---------- Gift reveal ----------
-  gift: {
-    enabled: true,
+  // ---------- The surprise at the end: wishes ----------
+  // Plays top to bottom. "Play all" goes through every one in order.
+  // EDIT: names + relations (the "from" values are just descriptions so you can tell who's who).
+  // Voice message (for people who didn't send a video):
+  //   { type: "voice", src: "media/wishes/v1.m4a", from: "Name", relation: "Aunt", photo: "" }
+  //   photo is optional — a photo ID from images/, otherwise their initials are shown.
+  wishes: {
     teaser: "One more thing…",
-    reveal: "Your gift reveal goes here.",   // EDIT
+    intro: "Some people couldn't be there today, so they sent you these.",
+    items: [
+      { type: "video", src: "media/wishes/w5.mp4", poster: "media/wishes/w5.jpg", from: "Boy at the piano", relation: "" },
+      { type: "video", src: "media/wishes/w6.mp4", poster: "media/wishes/w6.jpg", from: "Little girl", relation: "" },
+      { type: "video", src: "media/wishes/w7.mp4", poster: "media/wishes/w7.jpg", from: "Woman, pink top", relation: "" },
+      { type: "video", src: "media/wishes/w8.mp4", poster: "media/wishes/w8.jpg", from: "Man, red t-shirt", relation: "" },
+      { type: "video", src: "media/wishes/w9.mp4", poster: "media/wishes/w9.jpg", from: "Young man, glasses", relation: "" },
+      { type: "video", src: "media/wishes/w3.mp4", poster: "media/wishes/w3.jpg", from: "Young man, green shirt", relation: "" },
+      { type: "video", src: "media/wishes/w1.mp4", poster: "media/wishes/w1.jpg", from: "Man, dark shirt", relation: "" },
+      { type: "video", src: "media/wishes/w4.mp4", poster: "media/wishes/w4.jpg", from: "Elderly man", relation: "" },
+      { type: "video", src: "media/wishes/w2.mp4", poster: "media/wishes/w2.jpg", from: "Elderly lady", relation: "" },
+    ],
   },
 
   // ---------- Closing ----------

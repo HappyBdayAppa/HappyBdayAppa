@@ -151,56 +151,6 @@
   });
   if (!journey.length) $("journey").hidden = true;
 
-  // ---------- Voice players (only one sound at a time) ----------
-  var allAudio = [];
-  function newAudio() {
-    var a = document.createElement("audio");
-    a.preload = "metadata";
-    document.body.appendChild(a);
-    allAudio.push(a);
-    return a;
-  }
-  document.addEventListener("play", function (e) {
-    allAudio.forEach(function (a) { if (a !== e.target) a.pause(); });
-  }, true);
-
-  function voicePlayer(src, label) {
-    var wrap = el("div", "voice");
-    var btn = el("button", "voice-btn");
-    btn.type = "button";
-    btn.innerHTML = ICON.play;
-    btn.setAttribute("aria-label", "Play " + label);
-    var meta = el("div", "voice-meta");
-    meta.appendChild(el("span", "voice-label", label));
-    var bar = el("span", "voice-bar"), fill = el("span");
-    bar.appendChild(fill);
-    meta.appendChild(bar);
-    var time = el("span", "voice-time", "");
-    meta.appendChild(time);
-    wrap.appendChild(btn);
-    wrap.appendChild(meta);
-    if (!has(src)) {
-      wrap.classList.add("pending");
-      btn.disabled = true;
-      time.textContent = "Voice note coming soon";
-      return wrap;
-    }
-    var a = newAudio();
-    a.src = src;
-    btn.addEventListener("click", function () { if (a.paused) a.play(); else a.pause(); });
-    a.addEventListener("play", function () { wrap.classList.add("playing"); btn.innerHTML = ICON.pause; btn.setAttribute("aria-label", "Pause"); });
-    function stop() { wrap.classList.remove("playing"); btn.innerHTML = ICON.play; btn.setAttribute("aria-label", "Play " + label); }
-    a.addEventListener("pause", stop);
-    a.addEventListener("ended", function () { stop(); fill.style.width = "0"; a.currentTime = 0; });
-    a.addEventListener("loadedmetadata", function () { time.textContent = fmt(a.duration); });
-    a.addEventListener("timeupdate", function () {
-      if (a.duration) fill.style.width = (a.currentTime / a.duration * 100) + "%";
-      time.textContent = fmt(a.currentTime) + " / " + fmt(a.duration);
-    });
-    a.addEventListener("error", function () { wrap.classList.add("pending"); btn.disabled = true; time.textContent = "Couldn't load this one"; });
-    return wrap;
-  }
-
   // ---------- 2. Mom & Dad ----------
   var mom = S.mom || {};
   var momList = items([{ photo: mom.feature, caption: mom.featureCaption }].concat(mom.photos || []));
@@ -218,7 +168,6 @@
     });
     $("mom-text").textContent = mom.message || "";
     $("mom-from").textContent = has(mom.from) ? "— " + mom.from : "";
-    $("mom-voice").appendChild(voicePlayer(mom.audio, "Listen to " + (mom.from || "Mom")));
   } else {
     $("mom").hidden = true;
   }
@@ -238,78 +187,10 @@
     var body = el("div", "kid-body");
     body.appendChild(el("h3", "kid-name", k.name));
     if (has(k.message)) body.appendChild(el("p", "kid-msg", k.message));
-    body.appendChild(voicePlayer(k.audio, "Listen to " + k.name));
     card.appendChild(body);
     $("kids-list").appendChild(card);
   });
   if (!$("kids-list").children.length) $("kids").hidden = true;
-
-  // ---------- 4. Jukebox ----------
-  (function jukebox() {
-    var list = (S.voices || []).filter(function (v) { return has(v.audio); });
-    if (!list.length) { $("voices").hidden = true; return; }
-    var a = newAudio();
-    var order = [], pos = -1, cur = -1, played = {};
-    var playBtn = $("jb-play"), nextBtn = $("jb-next"), chips = [];
-    playBtn.innerHTML = ICON.play;
-    nextBtn.innerHTML = ICON.next;
-
-    function initials(name) {
-      return name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("");
-    }
-    list.forEach(function (v, i) {
-      var li = el("li");
-      var b = el("button", "jb-chip");
-      b.type = "button";
-      b.appendChild(el("span", "jb-chip-name", v.from));
-      if (has(v.relation)) b.appendChild(el("span", "jb-chip-rel", v.relation));
-      b.addEventListener("click", function () { playAt(i); });
-      li.appendChild(b);
-      $("jb-list").appendChild(li);
-      chips.push(b);
-    });
-    $("jb-state").textContent = list.length + " voices · random order";
-
-    function playAt(i) {
-      cur = i;
-      played[i] = true;
-      var v = list[i];
-      a.src = v.audio;
-      a.play();
-      $("jb-name").textContent = v.from;
-      $("jb-rel").textContent = v.relation || "";
-      $("jb-initials").textContent = initials(v.from) || "♫";
-      $("jb-state").textContent = "Now playing";
-      chips.forEach(function (c, j) { c.classList.toggle("current", j === i); c.classList.toggle("done", !!played[j] && j !== i); });
-    }
-    function next() {
-      if (!order.length) { order = shuffle(list.map(function (_, i) { return i; })); pos = -1; }
-      while (++pos < order.length) {
-        if (!played[order[pos]]) { playAt(order[pos]); return; }
-      }
-      finished();
-    }
-    function finished() {
-      cur = -1; order = []; played = {};
-      $("jb-name").textContent = "That's everyone!";
-      $("jb-rel").textContent = "Press play to hear them all again.";
-      $("jb-initials").textContent = "♥";
-      $("jb-state").textContent = "All " + list.length + " played";
-      $("jb-fill").style.width = "0";
-      chips.forEach(function (c) { c.classList.remove("current"); c.classList.add("done"); });
-    }
-    playBtn.addEventListener("click", function () {
-      if (cur === -1) { chips.forEach(function (c) { c.classList.remove("done"); }); next(); }
-      else if (a.paused) a.play();
-      else a.pause();
-    });
-    nextBtn.addEventListener("click", next);
-    a.addEventListener("play", function () { $("jukebox").classList.add("playing"); playBtn.innerHTML = ICON.pause; playBtn.setAttribute("aria-label", "Pause"); });
-    a.addEventListener("pause", function () { $("jukebox").classList.remove("playing"); playBtn.innerHTML = ICON.play; playBtn.setAttribute("aria-label", "Play"); });
-    a.addEventListener("ended", function () { setTimeout(next, 700); });
-    a.addEventListener("error", function () { if (cur !== -1) setTimeout(next, 300); });
-    a.addEventListener("timeupdate", function () { if (a.duration) $("jb-fill").style.width = (a.currentTime / a.duration * 100) + "%"; });
-  })();
 
   // ---------- 5 & 6. Galleries ----------
   function gallery(gridId, sectionId, ids) {
@@ -346,21 +227,153 @@
   });
   if (!$("loves-list").children.length) $("loves").hidden = true;
 
-  // ---------- Gift ----------
-  var g = S.gift || {};
-  if (g.enabled) {
-    $("gift-teaser").textContent = g.teaser || "One more thing…";
+  // ---------- The surprise: wishes ----------
+  (function wishes() {
+    var W = S.wishes || {};
+    var list = (W.items || []).filter(function (w) { return has(w.src); });
+    if (!list.length) { $("gift").hidden = true; return; }
+    $("gift-teaser").textContent = W.teaser || "One more thing…";
+    $("wishes-intro").textContent = W.intro || "";
+
+    function initials(name) {
+      return (name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("") || "♥";
+    }
+    function face(w, size) {
+      if (w.type !== "voice" && has(w.poster)) { var i = new Image(); i.src = w.poster; i.alt = ""; i.loading = "lazy"; return i; }
+      if (has(w.photo)) return img(w.photo, size || "sm", "");
+      return el("span", "wish-initials", initials(w.from));
+    }
+
+    // Cards
+    list.forEach(function (w, i) {
+      var b = el("button", "wish-card" + (w.type === "voice" ? " voice" : ""));
+      b.type = "button";
+      b.style.setProperty("--i", i);
+      b.style.setProperty("--r", ((i * 37) % 7 - 3) + "deg");
+      b.setAttribute("aria-label", "Play wish from " + w.from);
+      var th = el("span", "wish-thumb");
+      th.appendChild(face(w));
+      var badge = el("span", "wish-badge");
+      badge.innerHTML = ICON.play;
+      th.appendChild(badge);
+      if (w.type === "voice") th.appendChild(el("span", "wish-kind", "Voice message"));
+      b.appendChild(th);
+      var meta = el("span", "wish-meta");
+      meta.appendChild(el("span", "wish-name", w.from));
+      if (has(w.relation)) meta.appendChild(el("span", "wish-rel", w.relation));
+      b.appendChild(meta);
+      b.addEventListener("click", function () { openTheater(i); });
+      $("wish-grid").appendChild(b);
+    });
+
     $("gift-box").addEventListener("click", function () {
       var section = $("gift");
       if (section.classList.contains("opened")) return;
       section.classList.add("opened");
-      $("gift-reveal").textContent = g.reveal || "";
-      $("gift-box").setAttribute("aria-label", "Gift opened");
+      $("gift-box").setAttribute("aria-label", "Surprise opened");
       burst(200);
+      setTimeout(function () {
+        $("wishes").hidden = false;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { $("wishes").classList.add("show"); }); });
+      }, 650);
     });
-  } else {
-    $("gift").hidden = true;
-  }
+    $("wishes-play").addEventListener("click", function () { openTheater(0); });
+
+    // Theater: one <video> element plays every wish (voice messages too),
+    // so autoplaying the next one keeps working on phones after the first tap.
+    var th = $("theater"), v = $("th-video"), cur = 0, lastFocus = null, advanceTimer = null;
+    $("th-prev").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.5v13L9.5 12zM5 5.5h3v13H5z" fill="currentColor"/></svg>';
+    $("th-next").innerHTML = ICON.next;
+    var dots = list.map(function (w, i) {
+      var d = el("button", "th-dot");
+      d.type = "button";
+      d.setAttribute("aria-label", "Go to wish " + (i + 1) + ": " + w.from);
+      d.addEventListener("click", function () { load(i); });
+      $("th-dots").appendChild(d);
+      return d;
+    });
+
+    function setPlayIcon() {
+      var playing = !v.paused && !v.ended;
+      $("th-play").innerHTML = playing ? ICON.pause : ICON.play;
+      $("th-play").setAttribute("aria-label", playing ? "Pause" : "Play");
+      $("th-tap").hidden = playing || !$("th-end").hidden;
+      th.classList.toggle("playing", playing);
+    }
+    function load(i) {
+      clearTimeout(advanceTimer);
+      cur = i;
+      var w = list[i];
+      $("th-end").hidden = true;
+      th.classList.toggle("is-voice", w.type === "voice");
+      var av = $("th-avatar");
+      av.replaceChildren(face(w, "lg"));
+      if (w.type === "voice" || !has(w.poster)) v.removeAttribute("poster"); else v.poster = w.poster;
+      v.src = w.src;
+      $("th-count").textContent = (i + 1) + " of " + list.length;
+      $("th-name").textContent = w.from;
+      $("th-rel").textContent = w.relation || "";
+      dots.forEach(function (d, j) { d.classList.toggle("on", j === i); d.classList.toggle("seen", j < i); });
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { setPlayIcon(); });
+    }
+    function showEnd() {
+      $("th-end").hidden = false;
+      th.classList.remove("is-voice");
+      $("th-count").textContent = "";
+      $("th-name").textContent = "";
+      $("th-rel").textContent = "";
+      dots.forEach(function (d) { d.classList.remove("on"); d.classList.add("seen"); });
+      setPlayIcon();
+      burst(220);
+    }
+    function openTheater(i) {
+      lastFocus = document.activeElement;
+      th.hidden = false;
+      document.body.style.overflow = "hidden";
+      load(i);
+      $("th-close").focus();
+    }
+    function closeTheater() {
+      clearTimeout(advanceTimer);
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+      th.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+    function toggle() {
+      if (!$("th-end").hidden) return;
+      if (v.paused) v.play(); else v.pause();
+    }
+    function go(n) {
+      var j = cur + n;
+      if (j < 0) j = 0;
+      if (j >= list.length) { v.pause(); showEnd(); return; }
+      load(j);
+    }
+    v.addEventListener("play", setPlayIcon);
+    v.addEventListener("pause", setPlayIcon);
+    v.addEventListener("ended", function () {
+      setPlayIcon();
+      advanceTimer = setTimeout(function () { go(1); }, 900);
+    });
+    v.addEventListener("error", function () { if (!th.hidden && v.getAttribute("src")) advanceTimer = setTimeout(function () { go(1); }, 600); });
+    $("th-play").addEventListener("click", toggle);
+    $("th-stage").addEventListener("click", function (e) { if (e.target === v || e.target.closest(".th-voice") || e.target === $("th-tap")) toggle(); });
+    $("th-prev").addEventListener("click", function () { go(-1); });
+    $("th-next").addEventListener("click", function () { go(1); });
+    $("th-again").addEventListener("click", function () { load(0); });
+    $("th-close").addEventListener("click", closeTheater);
+    document.addEventListener("keydown", function (e) {
+      if (th.hidden) return;
+      if (e.key === "Escape") closeTheater();
+      else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === " " && e.target === document.body) { e.preventDefault(); toggle(); }
+    });
+  })();
 
   // ---------- Closing ----------
   var c = S.closing || {};

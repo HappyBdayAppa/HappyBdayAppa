@@ -41,7 +41,6 @@
         <div class="mom-note reveal">
           <p class="mom-text" id="mom-text"></p>
           <p class="mom-from" id="mom-from"></p>
-          <div id="mom-voice"></div>
         </div>
       </div>
       <div class="mom-grid" id="mom-grid"></div>
@@ -53,30 +52,6 @@
         <h2>Me &amp; Dad</h2>
       </div>
       <div class="kids" id="kids-list"></div>
-    </section>
-
-    <section class="section dark" id="voices">
-      <div class="section-head reveal">
-        <p class="eyebrow">Voices from home</p>
-        <h2>Everyone wanted to say it</h2>
-        <p class="sub">Press play and the jukebox picks someone at random. Tap a name to hear them straight away.</p>
-      </div>
-      <div class="jukebox reveal" id="jukebox">
-        <div class="jb-deck">
-          <div class="jb-record" id="jb-record"><span class="jb-label" id="jb-initials">&#9835;</span></div>
-          <div class="jb-now">
-            <p class="eyebrow" id="jb-state">Ready</p>
-            <h3 id="jb-name">Voices from home</h3>
-            <p class="jb-rel" id="jb-rel"></p>
-            <div class="jb-bar"><span id="jb-fill"></span></div>
-            <div class="jb-controls">
-              <button class="jb-btn jb-main" id="jb-play" type="button" aria-label="Play"></button>
-              <button class="jb-btn" id="jb-next" type="button" aria-label="Next voice"></button>
-            </div>
-          </div>
-        </div>
-        <ul class="jb-list" id="jb-list"></ul>
-      </div>
     </section>
 
     <section class="section" id="family">
@@ -103,17 +78,21 @@
       <div class="loves" id="loves-list"></div>
     </section>
 
-    <section class="section alt gift" id="gift">
+    <section class="section dark gift" id="gift">
       <div class="section-head reveal">
         <p class="eyebrow">Surprise</p>
         <h2 id="gift-teaser"></h2>
       </div>
-      <button class="gift-box reveal" id="gift-box" type="button" aria-label="Open the gift">
+      <button class="gift-box reveal" id="gift-box" type="button" aria-label="Open the surprise">
         <span class="gb-lid"></span>
         <span class="gb-body"></span>
       </button>
       <p class="gift-hint">Tap the box</p>
-      <p class="gift-reveal" id="gift-reveal" aria-live="polite"></p>
+      <div class="wishes" id="wishes" hidden>
+        <p class="wishes-intro" id="wishes-intro"></p>
+        <button class="btn" id="wishes-play" type="button">&#9654;&ensp;Play all wishes</button>
+        <div class="wish-grid" id="wish-grid"></div>
+      </div>
     </section>
 
     <section class="closing" id="closing">
@@ -132,6 +111,35 @@
     <img id="lb-img" alt="">
     <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo">&#8250;</button>
     <p class="lb-cap"><span id="lb-cap"></span> <span class="lb-count" id="lb-count"></span></p>
+  </div>
+
+  <div class="theater" id="theater" hidden role="dialog" aria-modal="true" aria-label="Birthday wishes">
+    <button class="lb-btn lb-close" id="th-close" type="button" aria-label="Close">&times;</button>
+    <div class="th-stage" id="th-stage">
+      <video id="th-video" playsinline preload="auto"></video>
+      <div class="th-voice" id="th-voice">
+        <div class="th-avatar" id="th-avatar"></div>
+        <p class="th-voice-label">Voice message</p>
+      </div>
+      <div class="th-tap" id="th-tap" hidden>&#9654;</div>
+      <div class="th-end" id="th-end" hidden>
+        <p class="th-heart">&#10084;</p>
+        <h3>That's everyone!</h3>
+        <p>Happy 50th birthday from all of us.</p>
+        <button class="btn" id="th-again" type="button">Watch again</button>
+      </div>
+    </div>
+    <div class="th-info">
+      <p class="th-count" id="th-count"></p>
+      <h3 id="th-name"></h3>
+      <p class="th-rel" id="th-rel"></p>
+    </div>
+    <div class="th-controls">
+      <button class="jb-btn" id="th-prev" type="button" aria-label="Previous wish"></button>
+      <button class="jb-btn jb-main" id="th-play" type="button" aria-label="Pause"></button>
+      <button class="jb-btn" id="th-next" type="button" aria-label="Next wish"></button>
+    </div>
+    <div class="th-dots" id="th-dots"></div>
   </div>
 
   <script src="js/photos.js"></script>
