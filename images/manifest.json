@@ -314,6 +314,21 @@
   "h": 1600,
   "src": "family-church.jpg"
  },
+ "family-sadhya": {
+  "w": 1496,
+  "h": 998,
+  "src": "family-sadhya.jpg"
+ },
+ "leon-appa-rocks": {
+  "w": 749,
+  "h": 998,
+  "src": "leon-appa-rocks.jpg"
+ },
+ "nathan-appa-car": {
+  "w": 1600,
+  "h": 900,
+  "src": "nathan-appa-car.jpg"
+ },
  "old-01": {
   "w": 474,
   "h": 720,
@@ -363,5 +378,10 @@
   "w": 692,
   "h": 1072,
   "src": "old-10.jpg"
+ },
+ "paraglide-2026": {
+  "w": 720,
+  "h": 1170,
+  "src": "paraglide-2026.jpg"
  }
 }

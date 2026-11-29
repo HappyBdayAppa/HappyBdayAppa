@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fbf6ee">
-  <title>Hello</title>
+  <title>Happy 50th, Appa!</title>
   <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -31,10 +32,10 @@
       <div class="section-head reveal">
         <p class="eyebrow">Through the years</p>
         <h2>From then to now</h2>
-        <p class="sub">Tap the photo to keep going.</p>
       </div>
-      <div class="deck reveal" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Through the years">
+      <div class="deck reveal" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Through the years. Swipe or tap the photo to move on.">
         <div class="deck-stage" id="deck-stage"></div>
+        <span class="hint-hand swipe" aria-hidden="true"></span>
       </div>
       <div class="deck-nav reveal">
         <button class="round-btn" id="deck-prev" type="button" aria-label="Previous photo">
@@ -52,7 +53,6 @@
       <div class="section-head reveal">
         <p class="eyebrow">Your people</p>
         <h2>The five of us</h2>
-        <p class="sub">Tap on anyone.</p>
       </div>
       <div class="fam reveal" id="fam"></div>
     </section>
@@ -83,14 +83,22 @@
           Play all wishes
         </button>
         <div class="wish-grid" id="wish-grid"></div>
+        <p class="wish-group" id="voice-label" hidden>Voice messages</p>
+        <div class="wish-grid voices" id="voice-grid"></div>
       </div>
     </section>
 
     <section class="closing" id="closing">
-      <div class="reveal">
-        <h2 id="closing-heading"></h2>
-        <p id="closing-text"></p>
-        <p class="sign" id="closing-sign"></p>
+      <div class="closing-inner">
+        <div class="closing-words">
+          <h2 id="closing-heading"></h2>
+          <p class="cl-fade" id="closing-text"></p>
+          <p class="sign cl-fade" id="closing-sign"></p>
+        </div>
+        <figure class="pinned" id="pinned">
+          <span class="tack" aria-hidden="true"></span>
+          <span class="pinned-photo" id="pinned-photo"></span>
+        </figure>
       </div>
     </section>
   </main>
@@ -103,12 +111,30 @@
       <h3 id="pc-name"></h3>
       <p class="pc-sub" id="pc-sub"></p>
       <div class="pc-photos" id="pc-photos"></div>
-      <div class="pc-video" id="pc-video"></div>
+      <button class="envelope" id="pc-env" type="button">
+        <span class="env-body">
+          <span class="env-letter"></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">&#10084;</span>
+        </span>
+        <span class="env-label" id="pc-env-label"></span>
+      </button>
       <div class="pc-nav">
         <button class="pc-link" id="pc-prev" type="button"></button>
         <button class="pc-link" id="pc-next" type="button"></button>
       </div>
     </div>
+  </div>
+
+  <!-- A family member's message (opens from the envelope) -->
+  <div class="message" id="message" hidden role="dialog" aria-modal="true" aria-label="A message for Appa">
+    <button class="lb-btn lb-close" id="msg-close" type="button" aria-label="Close">&times;</button>
+    <div class="msg-inner" id="msg-inner">
+      <div class="msg-video"><video id="msg-video" playsinline controls preload="auto"></video></div>
+      <figure class="msg-letter" id="msg-letter" hidden><img id="msg-letter-img" alt="A handwritten letter for Appa"></figure>
+    </div>
+    <p class="msg-from" id="msg-from"></p>
   </div>
 
   <!-- Photo viewer -->
