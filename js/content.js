@@ -106,6 +106,7 @@ window.SITE = {
       { type: "video", src: "media/wishes/w11.mp4", poster: "media/wishes/w11.jpg", who: "Couple (WhatsApp 22.09.58)" },
       { type: "video", src: "media/wishes/w4.mp4", poster: "media/wishes/w4.jpg", who: "Elderly man" },
       { type: "video", src: "media/wishes/w2.mp4", poster: "media/wishes/w2.jpg", who: "Elderly lady" },
+      { type: "video", src: "media/wishes/w12.mp4", poster: "media/wishes/w12.jpg", who: "Lady in red top (VID-20261129-WA0036)" },
       { type: "voice", src: "media/wishes/v1.m4a", who: "Voice note (2s) — WhatsApp Ptt 12.13.33" },
       { type: "voice", src: "media/wishes/v2.m4a", who: "Voice note (11s) — WhatsApp Audio 12.50.36" },
       { type: "voice", src: "media/wishes/v3.m4a", who: "Voice note (12s) — WhatsApp Audio 21.44.39" },
