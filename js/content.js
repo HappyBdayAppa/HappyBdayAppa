@@ -60,7 +60,7 @@ window.SITE = {
         name: "Leon", tag: "The middle one",
         box: [28, 15, 18, 72], chip: [38, 40],
         photos: ["dsc00489", "dsc00581", "img-20160801-220238", "leon-appa-rocks"],
-        video: "",   // arriving later — e.g. "media/people/leon.mp4"
+        video: "media/people/leon.mp4",
       },
       {
         name: "Nikita", tag: "The youngest",
